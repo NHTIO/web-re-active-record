@@ -15,9 +15,9 @@ import type {
  * A testing utility class that provides introspection capabilities for ReactiveQueryBuilder.
  * This class allows access to private members of ReactiveQueryBuilder for testing purposes.
  *
- * @typeParam T - The type of the model being queried
- * @typeParam PK - The type of the primary key of the model
- * @typeParam R - The type of the relationship configurations
+ * @template T - The type of the model being queried
+ * @template PK - The type of the primary key of the model
+ * @template R - The type of the relationship configurations
  */
 export class ReactiveQueryBuilderIntrospector<
   OM extends BaseObjectMap,
@@ -60,9 +60,11 @@ export class ReactiveQueryBuilderIntrospector<
    * This method can only be called once - subsequent calls will throw an error.
    *
    * @param clauses - Function to access query builder clauses
+   * @param whereConditions Function that returns the where conditions
    * @param ctor - Function to access the model constructor
    * @param relatable - Function to access available relationship names
    * @param table - Function to access the database table
+   * @param primaryKey Function that returns the primary key
    * @param relations - Function to access active relations
    * @param logBus - Function to access the log bus
    * @param addCleanupCallback - Function to access the cleanup callback registrar
@@ -151,6 +153,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the current query builder clauses.
+   * @returns The current query builder clauses
    * @throws {Error} If accessed before initialization
    */
   get clauses() {
@@ -162,6 +165,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the current query builder where conditions.
+   * @returns The current query builder where conditions
    * @throws {Error} If accessed before initialization
    */
   get whereConditions() {
@@ -173,6 +177,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the model constructor.
+   * @returns The model constructor
    * @throws {Error} If accessed before initialization
    */
   get ctor() {
@@ -184,6 +189,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the available relationship names.
+   * @returns The available relationship names
    * @throws {Error} If accessed before initialization
    */
   get relatable() {
@@ -195,6 +201,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the primary key.
+   * @returns The primary key
    * @throws {Error} If accessed before initialization
    */
   get primaryKey() {
@@ -206,6 +213,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the database table.
+   * @returns The database table
    * @throws {Error} If accessed before initialization
    */
   get table() {
@@ -217,6 +225,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the set of active relations.
+   * @returns The set of active relations
    * @throws {Error} If accessed before initialization
    */
   get relations() {
@@ -228,6 +237,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the log bus event emitter.
+   * @returns The log bus event emitter
    * @throws {Error} If accessed before initialization
    */
   get logBus() {
@@ -239,6 +249,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the cleanup callback registrar.
+   * @returns The cleanup callback registrar
    * @throws {Error} If accessed before initialization
    */
   get addCleanupCallback() {
@@ -250,6 +261,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets the abort controller.
+   * @returns The abort controller
    * @throws {Error} If accessed before initialization
    */
   get abortController() {
@@ -263,6 +275,7 @@ export class ReactiveQueryBuilderIntrospector<
    * Logs a message with the specified level.
    * @param level - The log level
    * @param args - Arguments to log
+   * @returns Nothing; the entry is emitted on the log bus
    * @throws {Error} If accessed before initialization
    */
   log<K>(level: Key<K, LogBusEventMap>, ...args: any[]) {
@@ -286,6 +299,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets an array of query results.
+   * @param records The model instances to prepare for returning
    * @returns A promise that resolves to an array of model instances
    * @throws {Error} If accessed before initialization
    */
@@ -298,6 +312,7 @@ export class ReactiveQueryBuilderIntrospector<
 
   /**
    * Gets a single query result.
+   * @param record The model instance to prepare for returning
    * @returns A promise that resolves to a model instance
    * @throws {Error} If accessed before initialization
    */

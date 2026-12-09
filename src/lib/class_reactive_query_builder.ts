@@ -90,9 +90,9 @@ interface ReactiveQueryBuilderSortByClause extends ReactiveQueryBuilderClause {
 /**
  * A fluent query builder for ReactiveModel that provides SQL-like query functionality.
  *
- * @typeParam T - The type of the model being queried
- * @typeParam PK - The type of the primary key of the model
- * @typeParam R - The type of relationships configuration
+ * @template T - The type of the model being queried
+ * @template PK - The type of the primary key of the model
+ * @template R - The type of relationships configuration
  *
  * @remarks
  * This class provides a chainable API for building complex database queries including:
@@ -125,8 +125,7 @@ export class ReactiveQueryBuilder<
   R extends Record<string, RelationshipConfiguration>,
   H extends Required<ReactiveDatabaseOptions<any>['hooks']>,
   IT extends ReactiveModel<T, PK, R> = InstanceType<ReactiveModelConstructor<OM, T, PK, R, H>>,
-> implements PromiseLike<any>
-{
+> implements PromiseLike<any> {
   readonly #hooks: H
   readonly #clauses: ReactiveQueryBuilderClause[]
   readonly #ctor: ReactiveModelConstructor<OM, T, PK, R, H>
@@ -147,7 +146,22 @@ export class ReactiveQueryBuilder<
   #cachedResult?: IT | IT[] | undefined
   #hasCachedResult: boolean
 
-  /** @private */
+  /**
+   * Creates a query builder for a model.
+   * @param hooks The database hooks wrapped around query execution
+   * @param ctor The constructor of the model being queried
+   * @param table The Dexie table holding the model's records
+   * @param relatable The names of the relationships the model defines
+   * @param primaryKey The property used as the model's primary key
+   * @param logBus The event emitter that log entries are published on
+   * @param eventBus The unified event bus used to observe model changes across contexts
+   * @param addCleanupCallback Registers a callback to run when the database is shut down
+   * @param clauses Clauses to start from (used when cloning a query)
+   * @param withRelations Relationships to preload (used when cloning a query)
+   * @param whereConditions Where conditions to start from (used when cloning a query)
+   * @param introspector Optional introspector that receives accessors to the builder's private state (testing only)
+   * @private
+   */
   constructor(
     hooks: H,
     ctor: ReactiveModelConstructor<OM, T, PK, R, H>,
@@ -418,6 +432,8 @@ export class ReactiveQueryBuilder<
 
   /**
    * Evaluate all where conditions for a given item
+   * @param item The record to test against the where conditions
+   * @returns `true` if the record satisfies every where condition
    * @private
    */
   #evaluateWhereConditions(item: T): item is T {
@@ -448,7 +464,7 @@ export class ReactiveQueryBuilder<
 
   /**
    * Deletes all records that match the current query conditions.
-   * @danger This operation cannot be undone.
+   * @remarks **Danger:** This operation cannot be undone.
    *
    * @returns Promise that resolves when all matching records have been deleted
    *
@@ -663,7 +679,7 @@ export class ReactiveQueryBuilder<
         break
 
       /**
-       * @remarks: In cases where the value on the model for the key is not quantitively comparable,
+       * @remarks In cases where the value on the model for the key is not quantitively comparable,
        * this clause will always return false.
        * In cases where both values are strings, the comparison will be done using localeCompare.
        */
@@ -1433,6 +1449,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereIn that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value The array of values to compare against
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1448,6 +1467,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is in the given array.
    *
+   * @param key The name of the column to compare
+   * @param value The array of values to compare against
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1488,6 +1510,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereNotIn that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value The array of values to compare against
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1503,6 +1528,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is NOT in the given array.
    *
+   * @param key The name of the column to compare
+   * @param value The array of values to compare against
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1542,6 +1570,8 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereNull that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1557,6 +1587,8 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is `NULL`.
    *
+   * @param key The name of the column to compare
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1596,6 +1628,8 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereNotNull that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1611,6 +1645,8 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is NOT `NULL`.
    *
+   * @param key The name of the column to compare
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1651,6 +1687,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereBetween that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value A `[min, max]` tuple of the inclusive bounds
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1666,6 +1705,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is between two values.
    *
+   * @param key The name of the column to compare
+   * @param value A `[min, max]` tuple of the inclusive bounds
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1706,6 +1748,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereNotBetween that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value A `[min, max]` tuple of the inclusive bounds
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1721,6 +1766,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column's value is NOT between two values.
    *
+   * @param key The name of the column to compare
+   * @param value A `[min, max]` tuple of the inclusive bounds
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1761,6 +1809,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereLike that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value The pattern to match (`%` matches any sequence of characters)
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1776,6 +1827,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column matches a pattern (case-sensitive).
    *
+   * @param key The name of the column to compare
+   * @param value The pattern to match (`%` matches any sequence of characters)
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1816,6 +1870,9 @@ export class ReactiveQueryBuilder<
   /**
    * Alias for whereILike that makes queries more readable when chaining conditions.
    *
+   * @param key The name of the column to compare
+   * @param value The pattern to match (`%` matches any sequence of characters)
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -1831,6 +1888,9 @@ export class ReactiveQueryBuilder<
   /**
    * Adds an OR condition checking if a column matches a pattern (case-insensitive).
    *
+   * @param key The name of the column to compare
+   * @param value The pattern to match (`%` matches any sequence of characters)
+   * @returns The query builder instance, for chaining
    * @example
    * ```typescript
    * const results = await query
@@ -2180,6 +2240,7 @@ export class ReactiveQueryBuilder<
   /**
    * Preload the relationship(s) for the model when the results are fetched.
    * @param relationship The relationship to preload.
+   * @param relationships Additional relationships to preload
    * @returns the query builder instance for chaining.
    */
   with(relationship: StringKeyOf<R>, ...relationships: StringKeyOf<R>[]) {
@@ -2299,7 +2360,13 @@ export class ReactiveQueryBuilder<
     return this.#execute()
   }
 
-  /** @private */
+  /**
+   * Executes the query when the builder is awaited, so `await query` behaves like `await query.fetch()`.
+   * @param onfulfilled Called with the query result when the query succeeds
+   * @param onrejected Called with the error when the query fails
+   * @returns A promise for the result of the matching callback
+   * @private
+   */
   then<TResult1 = any, TResult2 = never>(
     onfulfilled?: (value: Array<IT>) => TResult1 | PromiseLike<TResult1>,
     onrejected?: (reason: unknown) => TResult2 | PromiseLike<TResult2>

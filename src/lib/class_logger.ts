@@ -97,7 +97,11 @@ export enum Severities {
 export class Logger {
   #logBus: TypedEventEmitter<LogBusEventMap>
 
-  /** @private */
+  /**
+   * Creates the Logger for a database.
+   * @param logbus The event emitter that log entries are published on
+   * @private
+   */
   constructor(logbus: TypedEventEmitter<LogBusEventMap>) {
     this.#logBus = logbus
   }
@@ -107,7 +111,8 @@ export class Logger {
    * @param event The level of the log to listen to
    * @param listener The callback to be called when the log is created
    * @param ctx The `this` context to be used when calling the callback
-   * @typeParam K The level of the log to listen to
+   * @template K The level of the log to listen to
+   * @returns The Logger instance, for chaining
    */
   on<K>(event: Key<K, LogBusEventMap>, listener: Listener<K, LogBusEventMap>, ctx?: any): this {
     this.#logBus.on(event, listener, ctx)
@@ -119,7 +124,8 @@ export class Logger {
    * @param event The level of the log to listen to
    * @param listener The callback to be called when the log is created
    * @param ctx The `this` context to be used when calling the callback
-   * @typeParam K The level of the log to listen to
+   * @template K The level of the log to listen to
+   * @returns The Logger instance, for chaining
    */
   once<K>(event: Key<K, LogBusEventMap>, listener: Listener<K, LogBusEventMap>, ctx?: any): this {
     this.#logBus.once(event, listener, ctx)
@@ -130,7 +136,8 @@ export class Logger {
    * Unsubscribe from a log event.
    * @param event The level of the log to stop listen to
    * @param listener The callback to be unsubscribed from the log event
-   * @typeParam K The level of the log to stop listen to
+   * @template K The level of the log to stop listen to
+   * @returns The Logger instance, for chaining
    */
   off<K>(event: Key<K, LogBusEventMap>, listener?: Listener<K, LogBusEventMap>): this {
     this.#logBus.off(event, listener)
@@ -142,8 +149,9 @@ export class Logger {
    * @param event The level of the log to listen to
    * @param listener The callback to be called when the log is created
    * @param ctx The `this` context to be used when calling the callback
-   * @typeParam K The level of the log to listen to
+   * @template K The level of the log to listen to
    *
+   * @returns The Logger instance, for chaining
    * @remarks See {@link Severities} for the list of available log levels and their numeric equivalents.
    */
   subscribe<K>(
@@ -166,8 +174,9 @@ export class Logger {
    * @param event The level of the log to listen to
    * @param listener The callback to be called when the log is created
    * @param ctx The `this` context to be used when calling the callback
-   * @typeParam K The level of the log to listen to
+   * @template K The level of the log to listen to
    *
+   * @returns The Logger instance, for chaining
    * @remarks See {@link Severities} for the list of available log levels and their numeric equivalents.
    */
   subscribeOnce<K>(
@@ -189,8 +198,9 @@ export class Logger {
    * Unsubscribe from log events with a severity level greater than or equal to the specified level once.
    * @param event The minimum level of the log to stop listening to
    * @param listener The callback to be unsubscribed from the log event
-   * @typeParam K The level of the log to top listen to
+   * @template K The level of the log to top listen to
    *
+   * @returns The Logger instance, for chaining
    * @remarks See {@link Severities} for the list of available log levels and their numeric equivalents.
    */
   unsubscribe<K>(event: Key<K, LogBusEventMap>, listener: Listener<K, LogBusEventMap>): this {

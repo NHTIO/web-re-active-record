@@ -20,7 +20,7 @@ import type {
  * This class is designed to help with testing by exposing internal state that would otherwise be
  * inaccessible due to TypeScript's private field declarations.
  *
- * @typeParam ObjectMap - A record type where keys are store names and values are plain objects
+ * @template ObjectMap - A record type where keys are store names and values are plain objects
  *                       representing the structure of stored data. Defaults to DefaultObjectMap.
  */
 export class ReactiveDatabaseIntrospector<
@@ -82,6 +82,9 @@ export class ReactiveDatabaseIntrospector<
    * @param models - Function that returns the map of model constructors
    * @param readyPromise - Function that returns the database ready promise
    * @param isReady - Function that returns the database ready state
+   * @param $log Function that emits a log entry through the database's log bus
+   * @param $throw Function that throws an error through the database's error handler
+   * @param $makeModelPrototype Function that builds the model constructor for a model name
    */
   $init(
     options: () => ReactiveDatabaseOptions<ObjectMap>,
@@ -170,7 +173,10 @@ export class ReactiveDatabaseIntrospector<
     this.#makeModelPrototype = $makeModelPrototype
   }
 
-  /** Gets the ReactiveDatabase configuration options */
+  /**
+   * Gets the ReactiveDatabase configuration options
+   * @returns The ReactiveDatabase configuration options
+   */
   get options() {
     if ('undefined' === typeof this.#options) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -178,7 +184,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#options()
   }
 
-  /** Gets the Swarm instance used for state synchronization */
+  /**
+   * Gets the Swarm instance used for state synchronization
+   * @returns The Swarm instance used for state synchronization
+   */
   get swarm() {
     if ('undefined' === typeof this.#swarm) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -186,7 +195,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#swarm()
   }
 
-  /** Gets the Encryption instance used for data encryption */
+  /**
+   * Gets the Encryption instance used for data encryption
+   * @returns The Encryption instance used for data encryption
+   */
   get encryption() {
     if ('undefined' === typeof this.#encryption) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -194,7 +206,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#encryption()
   }
 
-  /** Gets the event emitter for logging events */
+  /**
+   * Gets the event emitter for logging events
+   * @returns The event emitter for logging events
+   */
   get logBus() {
     if ('undefined' === typeof this.#logBus) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -202,7 +217,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#logBus()
   }
 
-  /** Gets the event emitter for error events */
+  /**
+   * Gets the event emitter for error events
+   * @returns The event emitter for error events
+   */
   get errorBus() {
     if ('undefined' === typeof this.#errorBus) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -210,7 +228,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#errorBus()
   }
 
-  /** Gets the Logger instance */
+  /**
+   * Gets the Logger instance
+   * @returns The Logger instance
+   */
   get logger() {
     if ('undefined' === typeof this.#logger) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -218,7 +239,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#logger()
   }
 
-  /** Gets the ErrorHandler instance */
+  /**
+   * Gets the ErrorHandler instance
+   * @returns The ErrorHandler instance
+   */
   get errorHandler() {
     if ('undefined' === typeof this.#errorHandler) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -226,7 +250,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#errorHandler()
   }
 
-  /** Gets the Dexie database instance */
+  /**
+   * Gets the Dexie database instance
+   * @returns The Dexie database instance
+   */
   get db() {
     if ('undefined' === typeof this.#db) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -234,7 +261,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#db()
   }
 
-  /** Gets the map of model constructors */
+  /**
+   * Gets the map of model constructors
+   * @returns The map of model constructors
+   */
   get models() {
     if ('undefined' === typeof this.#models) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -242,7 +272,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#models()
   }
 
-  /** Gets the promise that resolves when the database is ready */
+  /**
+   * Gets the promise that resolves when the database is ready
+   * @returns The promise that resolves when the database is ready
+   */
   get readyPromise() {
     if ('undefined' === typeof this.#readyPromise) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -250,7 +283,10 @@ export class ReactiveDatabaseIntrospector<
     return this.#readyPromise()
   }
 
-  /** Gets whether the database is ready */
+  /**
+   * Gets whether the database is ready
+   * @returns `true` if the database is ready
+   */
   get isReady() {
     if ('undefined' === typeof this.#isReady) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
@@ -258,21 +294,34 @@ export class ReactiveDatabaseIntrospector<
     return this.#isReady()
   }
 
-  /** Triggers a log to be emitted */
+  /**
+   * Triggers a log to be emitted
+   * @param level The log level to emit at
+   * @param args The values to log
+   * @returns Nothing; the entry is emitted on the log bus
+   */
   log<K>(level: Key<K, LogBusEventMap>, ...args: any[]) {
     if ('undefined' === typeof this.#log) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
     }
     return this.#log!(level, ...args)
   }
-  /** Function which throws an error via the error handler */
+  /**
+   * Function which throws an error via the error handler
+   * @param err The error to throw
+   * @returns Nothing; the error is handed to the error handler
+   */
   throw(err: Error) {
     if ('undefined' === typeof this.#throw) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION
     }
     return this.#throw!(err)
   }
-  /** Function which makes a model constructor for the specified model */
+  /**
+   * Function which makes a model constructor for the specified model
+   * @param model The name of the model to build a constructor for
+   * @returns The model constructor for the model
+   */
   makeModelPrototype(model: StringKeyOf<ObjectMap>) {
     if ('undefined' === typeof this.#makeModelPrototype) {
       throw ERROR_CANNOT_ACCESS_BEFORE_INITIALIZATION

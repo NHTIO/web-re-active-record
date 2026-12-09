@@ -8,11 +8,11 @@ import type { ReactiveModelChangeEmitter } from '../class_reactive_model_change_
 
 /**
  * The configuration for a {@link HasOne} relationship.
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the table of the foreign model
- * @typeParam PKF - the property used as the primary key in the foreign model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the table of the foreign model
+ * @template PKF - the property used as the primary key in the foreign model
  *
  * @example
  * ```typescript
@@ -98,11 +98,11 @@ export type HasOneConfiguration<
  *
  * @remarks The inverse of this relationship is the {@link BelongsTo} relationship. Configured using the {@link HasOneConfiguration} tuple.
  *
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the table of the foreign model
- * @typeParam PKF - the property used as the primary key in the foreign model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the table of the foreign model
+ * @template PKF - the property used as the primary key in the foreign model
  */
 export class HasOne<
   OM extends Record<string, PlainObject>,
@@ -119,7 +119,17 @@ export class HasOne<
   #boundOnSwarmSaved?: (model: string, _primaryKey: string) => void
   #boundOnSwarmDeleted?: (model: string) => void
 
-  /** @private */
+  /**
+   * Creates the relationship. Relationships are created by the database from the model configuration, not directly.
+   * @param key The key of the relationship on the originating model
+   * @param swarm The unified event bus the relationship listens on for model changes
+   * @param originatingModelTable The table of the originating model
+   * @param originatingModelPrimaryKey The property used as the primary key in the originating model
+   * @param foreignModelTable The table of the foreign model
+   * @param foreignModelPrimaryKey The property used as the primary key in the foreign model
+   * @param originatingModelLookupKey The property on the foreign model that holds the originating model's key
+   * @private
+   */
   constructor(
     key: string,
     swarm: UnifiedEventBus,

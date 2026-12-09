@@ -62,8 +62,8 @@ export interface PendingStateChange<T extends PlainObject, K extends StringKeyOf
 
 /**
  * The shape of the pending state changes for a model.
- * @typeParam T - The type of the object that will be used as the model.
- * @typeParam K - The key of the object which is used as the primary key for the model.
+ * @template T - The type of the object that will be used as the model.
+ * @template K - The key of the object which is used as the primary key for the model.
  */
 export type PendingStateChanges<T extends PlainObject> = Partial<
   Record<StringKeyOf<T>, Omit<PendingStateChange<T, StringKeyOf<T>>, 'property'>>
@@ -71,8 +71,8 @@ export type PendingStateChanges<T extends PlainObject> = Partial<
 
 /**
  * The abstract base class for all reactive models.
- * @typeParam T - The type of the object that will be used as the model.
- * @typeParam PK - The key of the object which is used as the primary key for the model.
+ * @template T - The type of the object that will be used as the model.
+ * @template PK - The key of the object which is used as the primary key for the model.
  */
 export abstract class BaseReactiveModel<
   T extends PlainObject,
@@ -101,7 +101,24 @@ export abstract class BaseReactiveModel<
   ) => void
   #boundOnReactiveModelDeletedInSwarm?: (modelName: string, instanceKey: string) => void
 
-  /** @private */
+  /**
+   * Creates a model instance. Model instances are created through the model constructor returned by the database, not directly.
+   * @param swarm The unified event bus used to synchronise model changes across contexts
+   * @param encryption The Encryption instance used to protect values sent through the swarm
+   * @param logBus The event emitter that log entries are published on
+   * @param throwError Function that throws an error through the database's error handler
+   * @param db The Dexie database instance
+   * @param table The Dexie table holding the model's records
+   * @param properties The names of the model's properties
+   * @param primaryKey The property used as the model's primary key
+   * @param modelName The name of the model
+   * @param modelKey The unique key of this model instance
+   * @param relationships The relationship configuration of the model
+   * @param initial The initial values of the model instance
+   * @param introspector Optional introspector that receives accessors to the model's private state (testing only)
+   * @param constraints The joi schema that validates the model's values
+   * @private
+   */
   protected constructor(
     swarm: UnifiedEventBus,
     encryption: Encryption,
@@ -491,6 +508,7 @@ export abstract class BaseReactiveModel<
 
   /**
    * A boolean indicating whether the model has been deleted.
+   * @returns `true` if the model has been deleted
    * @category Properties
    */
   get $deleted() {
@@ -630,6 +648,7 @@ export abstract class BaseReactiveModel<
 
   /**
    * The value of the primary key for the instance of the model.
+   * @returns The primary key value of this instance
    * @category Properties
    */
   get $key(): PK {
@@ -638,6 +657,7 @@ export abstract class BaseReactiveModel<
 
   /**
    * An object containing all of the pending changes to be made to the model
+   * @returns The pending (unsaved) changes, keyed by property
    * @category Properties
    */
   get $pending(): PendingStateChanges<T> {
@@ -657,6 +677,7 @@ export abstract class BaseReactiveModel<
 
   /**
    * A boolean indicating whether the model has any pending changes.
+   * @returns `true` if the model has unsaved changes
    * @category Properties
    */
   get $dirty(): boolean {
@@ -811,7 +832,7 @@ export abstract class BaseReactiveModel<
    * Deletes the instance of the model from the database and propagates the changes to the rest of the swarm.
    * @returns The instance of the model.
    *
-   * @warning While the model is deleted from the database, its in-memory reference still remains in its last state before being deleted in a read-only state.
+   * @remarks **Warning:** While the model is deleted from the database, its in-memory reference still remains in its last state before being deleted in a read-only state.
    * @category Methods
    */
   async #delete(): Promise<this> {
@@ -1307,9 +1328,9 @@ export interface AdditionalReactiveModelModelMethods<
 
 /**
  * Utility type to extract the correct ReactiveModelConstructor for a specified key from ReactiveDatabaseOptions.
- * @typeParam ObjectMap - The object map of all models.
- * @typeParam Options - The ReactiveDatabaseOptions type.
- * @typeParam K - The key of the model to extract the constructor for.
+ * @template ObjectMap - The object map of all models.
+ * @template Options - The ReactiveDatabaseOptions type.
+ * @template K - The key of the model to extract the constructor for.
  *
  * @example
  * ```typescript
@@ -1380,8 +1401,8 @@ export type InferredReactiveModelConstructor<
 
 /**
  * Describes the shape of an instance of a ReactiveModel.
- * @typeParam T - The type of the object that will be used as the model.
- * @typeParam PK - The key of the object which is used as the primary key for the model.
+ * @template T - The type of the object that will be used as the model.
+ * @template PK - The key of the object which is used as the primary key for the model.
  * @interface
  */
 export type ReactiveModel<
@@ -1395,10 +1416,7 @@ export type ReactiveModel<
       ? RelType extends typeof HasOne | typeof BelongsTo | typeof MorphOne | typeof MorphTo
         ? any | undefined
         : RelType extends
-              | typeof HasMany
-              | typeof HasManyThrough
-              | typeof ManyToMany
-              | typeof MorphMany
+              typeof HasMany | typeof HasManyThrough | typeof ManyToMany | typeof MorphMany
           ? any[] | undefined
           : any
       : any
@@ -1406,8 +1424,8 @@ export type ReactiveModel<
 
 /**
  * Describes the constructor of a ReactiveModel.
- * @typeParam T - The type of the object that will be used as the model.
- * @typeParam PK - The key of the object which is used as the primary key for the model.
+ * @template T - The type of the object that will be used as the model.
+ * @template PK - The key of the object which is used as the primary key for the model.
  */
 export interface ReactiveModelConstructor<
   OM extends BaseObjectMap,

@@ -11,11 +11,11 @@ import type { ReactiveModelChangeEmitter } from '../class_reactive_model_change_
 
 /**
  * The configuration for a {@link MorphTo} relationship.
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the child (polymorphic) model
- * @typeParam PKT - the property used as the primary key in the child model
- * @typeParam FKTYP - the property on the child model storing the parent record's type
- * @typeParam FKID - the property on the child model storing the parent record's id
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the child (polymorphic) model
+ * @template PKT - the property used as the primary key in the child model
+ * @template FKTYP - the property on the child model storing the parent record's type
+ * @template FKID - the property on the child model storing the parent record's id
  *
  * @example
  * // A Comment or Image belongs to a parent of varying type (Post, Video, etc).
@@ -134,12 +134,12 @@ export type MorphToConfiguration<
  *
  * @remarks The inverse of this relationship can be either {@link MorphOne} or {@link MorphMany} relationship. Configured using the {@link MorphToConfiguration} tuple.
  *
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the property used as the foreign model name in the originating model
- * @typeParam FKT - the property used as the foreign key in the originating model
- * @typeParam PKF - the property used as the primary key in the foreign model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the property used as the foreign model name in the originating model
+ * @template FKT - the property used as the foreign key in the originating model
+ * @template PKF - the property used as the primary key in the foreign model
  */
 export class MorphTo<
   OM extends Record<string, PlainObject>,
@@ -157,7 +157,16 @@ export class MorphTo<
   #boundOnSwarmSaved?: (model: string, primaryKey: string, values: any) => void
   #boundOnSwarmDeleted?: (model: string, primaryKey: string) => void
 
-  /** @private */
+  /**
+   * Creates the relationship. Relationships are created by the database from the model configuration, not directly.
+   * @param key The key of the relationship on the originating model
+   * @param swarm The unified event bus the relationship listens on for model changes
+   * @param originatingTable The table of the originating model
+   * @param originatingPK The property used as the primary key of the originating model
+   * @param typeKey The property holding the related model's type
+   * @param idKey The property on the target holding the host's key
+   * @private
+   */
   constructor(
     key: string,
     swarm: UnifiedEventBus,

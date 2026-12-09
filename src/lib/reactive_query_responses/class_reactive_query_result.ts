@@ -14,10 +14,10 @@ import type { ReactiveQueryResultAgumentations } from '@nhtio/web-re-active-reco
  * This class is used for queries that return a single result (e.g., `.first()` or `.find()`),
  * and will automatically re-fetch the result when relevant model events occur on the event bus.
  *
- * @typeParam T - The type of the model's data.
- * @typeParam PK - The type of the primary key field.
- * @typeParam R - The relationships configuration for the model.
- * @typeParam M - The model instance type (defaults to {@link ReactiveModel}).
+ * @template T - The type of the model's data.
+ * @template PK - The type of the primary key field.
+ * @template R - The relationships configuration for the model.
+ * @template M - The model instance type (defaults to {@link ReactiveModel}).
  *
  * @example
  * // Use the query builder's .reactive() method to get a ReactiveQueryResult
@@ -31,12 +31,12 @@ import type { ReactiveQueryResultAgumentations } from '@nhtio/web-re-active-reco
  * response.unmount()
  */
 export class ReactiveQueryResult<
-    T extends PlainObject,
-    PK extends StringKeyOf<T>,
-    R extends Record<string, RelationshipConfiguration>,
-    H extends Required<ReactiveDatabaseOptions['hooks']>,
-    M = ReactiveModel<T, PK, R>,
-  >
+  T extends PlainObject,
+  PK extends StringKeyOf<T>,
+  R extends Record<string, RelationshipConfiguration>,
+  H extends Required<ReactiveDatabaseOptions['hooks']>,
+  M = ReactiveModel<T, PK, R>,
+>
   extends ReactiveQueryResponse<M | undefined>
   implements ReactiveQueryResponseInterface<M | undefined>, ReactiveQueryResultAgumentations
 {
@@ -50,6 +50,7 @@ export class ReactiveQueryResult<
    * @param evaluateWhere - A function to evaluate if a model instance matches the query's where conditions.
    * @param addCleanupCallback - Registers a cleanup callback for unmounting.
    * @param resolve - A function to resolve the initial query run promise.
+   * @param hooks The database hooks wrapped around query execution
    * @private
    */
   constructor(

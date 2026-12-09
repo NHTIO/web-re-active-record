@@ -15,9 +15,9 @@ import type {
  * A testing utility class for introspecting and testing ReactiveModel instances.
  * This class is designed to help with testing by exposing internal state that would otherwise be inaccessible due to TypeScript's private field declarations.
  *
- * @typeParam T - The shape of the model's data as a plain object
- * @typeParam PK - The primary key field of the model, must be a string key of T
- * @typeParam R - Record of relationship configurations for the model
+ * @template T - The shape of the model's data as a plain object
+ * @template PK - The primary key field of the model, must be a string key of T
+ * @template R - Record of relationship configurations for the model
  */
 export class ReactiveModelIntrospector<
   T extends PlainObject,
@@ -42,8 +42,7 @@ export class ReactiveModelIntrospector<
     | ((modelName: string, instanceKey: string, values: Record<StringKeyOf<T>, string>) => void)
     | undefined
   #boundOnReactiveModelDeletedInSwarm?: () =>
-    | ((modelName: string, instanceKey: string) => void)
-    | undefined
+    ((modelName: string, instanceKey: string) => void) | undefined
   #onReactiveModelUpdatedInSwarm?: (
     modelName: string,
     instanceKey: string,
@@ -59,6 +58,28 @@ export class ReactiveModelIntrospector<
    * Initializes the introspector with all necessary dependencies and functions.
    * This method can only be called once. Subsequent calls will throw an error.
    *
+   * @param swarm Function that returns the unified event bus
+   * @param encryption Function that returns the Encryption instance
+   * @param logBus Function that returns the log bus event emitter
+   * @param throwError Function that returns the error-throwing function
+   * @param table Function that returns the Dexie table
+   * @param properties Function that returns the model's property names
+   * @param primaryKey Function that returns the primary key field name
+   * @param modelName Function that returns the model's name
+   * @param modelKey Function that returns the model's unique key
+   * @param pending Function that returns the map of pending changes
+   * @param state Function that returns the current state map
+   * @param emitter Function that returns the ReactiveModelChangeEmitter
+   * @param relationships Function that returns the model's relationships
+   * @param deleted Function that returns the deleted status
+   * @param boundOnReactiveModelUpdatedInSwarm Function that returns the bound handler for model updates in the swarm
+   * @param boundOnReactiveModelDeletedInSwarm Function that returns the bound handler for model deletions in the swarm
+   * @param onReactiveModelUpdatedInSwarm Handler for model updates received from the swarm
+   * @param onReactiveModelDeletedInSwarm Handler for model deletions received from the swarm
+   * @param getProperty Reads a property value from the model
+   * @param getRelatedProperty Reads a related (relationship) value from the model
+   * @param setProperty Sets a property value on the model
+   * @param doEmitChanges Emits any pending changes to subscribers
    * @throws {Error} If attempting to reinitialize any property
    */
   $init(
@@ -80,8 +101,7 @@ export class ReactiveModelIntrospector<
       | ((modelName: string, instanceKey: string, values: Record<StringKeyOf<T>, string>) => void)
       | undefined,
     boundOnReactiveModelDeletedInSwarm: () =>
-      | ((modelName: string, instanceKey: string) => void)
-      | undefined,
+      ((modelName: string, instanceKey: string) => void) | undefined,
     onReactiveModelUpdatedInSwarm: (
       modelName: string,
       instanceKey: string,
@@ -183,7 +203,9 @@ export class ReactiveModelIntrospector<
     this.#doEmitChanges = doEmitChanges
   }
 
-  /** Gets the Swarm instance used for reactive state synchronization
+  /**
+   * Gets the Swarm instance used for reactive state synchronization
+   * @returns The Swarm instance used for reactive state synchronization
    * @throws {Error} If accessed before initialization
    */
   get swarm() {
@@ -193,7 +215,9 @@ export class ReactiveModelIntrospector<
     return this.#swarm()
   }
 
-  /** Gets the Encryption instance used for data encryption
+  /**
+   * Gets the Encryption instance used for data encryption
+   * @returns The Encryption instance used for data encryption
    * @throws {Error} If accessed before initialization
    */
   get encryption() {
@@ -203,7 +227,9 @@ export class ReactiveModelIntrospector<
     return this.#encryption()
   }
 
-  /** Gets the LogBus event emitter instance
+  /**
+   * Gets the LogBus event emitter instance
+   * @returns The LogBus event emitter instance
    * @throws {Error} If accessed before initialization
    */
   get logBus() {
@@ -213,7 +239,9 @@ export class ReactiveModelIntrospector<
     return this.#logBus()
   }
 
-  /** Gets the error throwing function
+  /**
+   * Gets the error throwing function
+   * @returns The error throwing function
    * @throws {Error} If accessed before initialization
    */
   get throwError() {
@@ -223,7 +251,9 @@ export class ReactiveModelIntrospector<
     return this.#throwError()
   }
 
-  /** Gets the Dexie EntityTable instance
+  /**
+   * Gets the Dexie EntityTable instance
+   * @returns The Dexie EntityTable instance
    * @throws {Error} If accessed before initialization
    */
   get table() {
@@ -233,7 +263,9 @@ export class ReactiveModelIntrospector<
     return this.#table()
   }
 
-  /** Gets the array of model property names
+  /**
+   * Gets the array of model property names
+   * @returns The array of model property names
    * @throws {Error} If accessed before initialization
    */
   get properties() {
@@ -243,7 +275,9 @@ export class ReactiveModelIntrospector<
     return this.#properties()
   }
 
-  /** Gets the primary key field name
+  /**
+   * Gets the primary key field name
+   * @returns The primary key field name
    * @throws {Error} If accessed before initialization
    */
   get primaryKey() {
@@ -253,7 +287,9 @@ export class ReactiveModelIntrospector<
     return this.#primaryKey()
   }
 
-  /** Gets the model's name
+  /**
+   * Gets the model's name
+   * @returns The model's name
    * @throws {Error} If accessed before initialization
    */
   get modelName() {
@@ -263,7 +299,9 @@ export class ReactiveModelIntrospector<
     return this.#modelName()
   }
 
-  /** Gets the model's unique key
+  /**
+   * Gets the model's unique key
+   * @returns The model's unique key
    * @throws {Error} If accessed before initialization
    */
   get modelKey() {
@@ -273,7 +311,9 @@ export class ReactiveModelIntrospector<
     return this.#modelKey()
   }
 
-  /** Gets the map of pending changes
+  /**
+   * Gets the map of pending changes
+   * @returns The map of pending changes
    * @throws {Error} If accessed before initialization
    */
   get pending() {
@@ -283,7 +323,9 @@ export class ReactiveModelIntrospector<
     return this.#pending()
   }
 
-  /** Gets the current state map
+  /**
+   * Gets the current state map
+   * @returns The current state map
    * @throws {Error} If accessed before initialization
    */
   get state() {
@@ -293,7 +335,9 @@ export class ReactiveModelIntrospector<
     return this.#state()
   }
 
-  /** Gets the ReactiveModelChangeEmitter instance
+  /**
+   * Gets the ReactiveModelChangeEmitter instance
+   * @returns The ReactiveModelChangeEmitter instance
    * @throws {Error} If accessed before initialization
    */
   get emitter() {
@@ -303,7 +347,9 @@ export class ReactiveModelIntrospector<
     return this.#emitter()
   }
 
-  /** Gets the model's relationships
+  /**
+   * Gets the model's relationships
+   * @returns The model's relationships
    * @throws {Error} If accessed before initialization
    */
   get relationships() {
@@ -313,7 +359,9 @@ export class ReactiveModelIntrospector<
     return this.#relationships()
   }
 
-  /** Gets the deleted status of the model
+  /**
+   * Gets the deleted status of the model
+   * @returns The deleted status of the model
    * @throws {Error} If accessed before initialization
    */
   get deleted() {
@@ -323,7 +371,9 @@ export class ReactiveModelIntrospector<
     return this.#deleted()
   }
 
-  /** Gets the bound handler for model updates in Swarm
+  /**
+   * Gets the bound handler for model updates in Swarm
+   * @returns The bound handler for model updates in Swarm
    * @throws {Error} If accessed before initialization
    */
   get boundOnReactiveModelUpdatedInSwarm() {
@@ -333,7 +383,9 @@ export class ReactiveModelIntrospector<
     return this.#boundOnReactiveModelUpdatedInSwarm()
   }
 
-  /** Gets the bound handler for model deletions in Swarm
+  /**
+   * Gets the bound handler for model deletions in Swarm
+   * @returns The bound handler for model deletions in Swarm
    * @throws {Error} If accessed before initialization
    */
   get boundOnReactiveModelDeletedInSwarm() {
@@ -347,6 +399,7 @@ export class ReactiveModelIntrospector<
    * Handles model deletion events in Swarm
    * @param modelName - Name of the model being deleted
    * @param instanceKey - Unique key of the model instance
+   * @returns Nothing; the model is marked deleted and its subscribers are notified
    * @throws {Error} If accessed before initialization
    */
   onReactiveModelDeletedInSwarm(modelName: string, instanceKey: string): void {
@@ -386,6 +439,7 @@ export class ReactiveModelIntrospector<
    * Sets a property value on the model
    * @param prop - Name of the property to set
    * @param value - Value to set for the property
+   * @returns Nothing; the change is recorded as pending
    * @throws {Error} If accessed before initialization
    */
   setProperty<P extends StringKeyOf<T>>(prop: P, value: T[P]): void {
@@ -397,6 +451,7 @@ export class ReactiveModelIntrospector<
 
   /**
    * Emits any pending changes to subscribers
+   * @returns Nothing; pending changes are emitted to subscribers
    * @throws {Error} If accessed before initialization
    */
   doEmitChanges(): void {

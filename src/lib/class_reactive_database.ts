@@ -329,7 +329,7 @@ let rejectionHandler: ReturnType<(typeof window)['addEventListener']> | undefine
 
 /**
  * The main entry point for the Reactive Active Record ORM.
- * @typeParam ObjectMap - an interface where the key is the name of the store and the value is the type of the object stored in that store.
+ * @template ObjectMap - an interface where the key is the name of the store and the value is the type of the object stored in that store.
  */
 export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = DefaultObjectMap> {
   readonly #options: ReactiveDatabaseOptions<ObjectMap>
@@ -480,6 +480,7 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
 
   /**
    * A logger instance which can be used to subscribe to log events.
+   * @returns The Logger for this database
    * @category Instance Accessors
    */
   get logger(): Readonly<Logger> {
@@ -488,7 +489,8 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
 
   /**
    * Provides methods for handling asyncronously thrown errors.
-   * @warning If an error is thrown and there are not any handlers registered, the error will be thrown normally. Otherwise the error is "swallowed" and will not be thrown by the ReactiveDatabase.
+   * @returns The ErrorHandler for this database
+   * @remarks **Warning:** If an error is thrown and there are not any handlers registered, the error will be thrown normally. Otherwise the error is "swallowed" and will not be thrown by the ReactiveDatabase.
    * @category Instance Accessors
    */
   get errorHandler(): Readonly<ErrorHandler> {
@@ -497,6 +499,7 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
 
   /**
    * Provides an array of all the models which have been registered with the ReactiveDatabase.
+   * @returns The names of the registered models
    * @category Instance Accessors
    */
   get models(): Readonly<Array<StringKeyOf<ObjectMap>>> {
@@ -505,6 +508,7 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
 
   /**
    * Indicates whether the database is ready to be used.
+   * @returns `true` once the database has finished initialising
    * @category Instance Accessors
    */
   get ready() {
@@ -513,6 +517,7 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
 
   /**
    * Waits for the database to be ready.
+   * @returns A promise that resolves once the database is ready
    * @category Instance Accessors
    */
   get promise() {
@@ -597,7 +602,7 @@ export class ReactiveDatabase<ObjectMap extends Record<string, PlainObject> = De
    * @param model The name of the model to get.
    * @throws {@link @nhtio/web-re-active-record/errors!ReactiveDatabaseNoSuchModelException | ReactiveDatabaseNoSuchModelException} if the model does not exist.
    * @returns The model constructor for the specified model.
-   * @typeParam K The name of the model to get.
+   * @template K The name of the model to get.
    * @category Instance Methods
    */
   model<K extends StringKeyOf<ObjectMap>>(

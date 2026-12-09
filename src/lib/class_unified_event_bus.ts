@@ -3,6 +3,9 @@ import { TypedEventEmitter } from '@nhtio/tiny-typed-emitter'
 
 import type { ReactiveStateTypedEventMap } from './types'
 
+/**
+ *
+ */
 export class UnifiedEventBus extends TypedEventEmitter<ReactiveStateTypedEventMap> {
   #swarm: Swarm<ReactiveStateTypedEventMap>
   constructor(swarm: Swarm<ReactiveStateTypedEventMap>) {

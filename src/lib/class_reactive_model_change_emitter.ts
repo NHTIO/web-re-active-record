@@ -22,20 +22,20 @@ export type ReactiveModelChangeEmitterEvent<T extends PlainObject> = {
   /**
    * Represents an event which emits the full list of reactive properties and their values for "is" and "was" when a change is detected for any property
    * @event
-   * @typeParam T - The type of the object being observed
+   * @template T - The type of the object being observed
    */
   change: [Partial<T>, Partial<T> | undefined]
   /**
    * Represents an event which emits only the changed properties and their values for "is" and "was" when a change is detected for any property
    * @event
-   * @typeParam T - The type of the object being observed
-   * @typeParam K - The key of the property that changed
+   * @template T - The type of the object being observed
+   * @template K - The key of the property that changed
    */
   delta: [Record<StringKeyOf<T>, ReactiveModelChangeDelta<T, StringKeyOf<T>>>]
   /**
    * Represents an event which emits the change for a specific property of the object
    * @event
-   * @typeParam T - The type of the object being observed
+   * @template T - The type of the object being observed
    */
   [key: `change:${string}`]: [unknown, unknown | undefined]
   /**
@@ -52,6 +52,9 @@ export type ReactiveModelChangeEmitterEventMap<T extends PlainObject> = EventMap
   ReactiveModelChangeEmitterEvent<T>
 >
 
+/**
+ *
+ */
 export class ReactiveModelChangeEmitter<
   T extends PlainObject,
   PK extends StringKeyOf<T>,

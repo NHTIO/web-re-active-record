@@ -11,13 +11,13 @@ import type { ReactiveModelChangeEmitter } from '../class_reactive_model_change_
 
 /**
  * The configuration for a {@link MorphOne} relationship.
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the parent model
- * @typeParam PKT - the property used as the primary key in the parent model
- * @typeParam FT - the table of the child (polymorphic) model
- * @typeParam FKID - the property on the child model storing the parent record's id
- * @typeParam FKTYP - the property on the child model storing the parent record's type
- * @typeParam PKF - the property used as the primary key in the child model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the parent model
+ * @template PKT - the property used as the primary key in the parent model
+ * @template FT - the table of the child (polymorphic) model
+ * @template FKID - the property on the child model storing the parent record's id
+ * @template FKTYP - the property on the child model storing the parent record's type
+ * @template PKF - the property used as the primary key in the child model
  *
  * @example
  * // A Post or Video can have one Image (polymorphic). Each Image stores the parent type and id.
@@ -123,12 +123,12 @@ export type MorphOneConfiguration<
  *
  * @remarks The inverse of this relationship is the {@link MorphTo} relationship. Configured using the {@link MorphOneConfiguration} tuple.
  *
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the host model
- * @typeParam PKT - the property used as the primary key in the host model
- * @typeParam FT - the table of the target model
- * @typeParam FKID - the property on the target model storing the host record's id
- * @typeParam PKF - the property used as the primary key in the target model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the host model
+ * @template PKT - the property used as the primary key in the host model
+ * @template FT - the table of the target model
+ * @template FKID - the property on the target model storing the host record's id
+ * @template PKF - the property used as the primary key in the target model
  */
 export class MorphOne<
   OM extends Record<string, PlainObject>,
@@ -146,7 +146,16 @@ export class MorphOne<
   #boundOnSwarmSaved?: (model: string, primaryKey: string, values: any) => void
   #boundOnSwarmDeleted?: (model: string, primaryKey: string) => void
 
-  /** @private */
+  /**
+   * Creates the relationship. Relationships are created by the database from the model configuration, not directly.
+   * @param key The key of the relationship on the originating model
+   * @param swarm The unified event bus the relationship listens on for model changes
+   * @param hostTable The table of the model that owns the polymorphic relationship
+   * @param hostPK The property used as the primary key of the host model
+   * @param targetTable The table of the polymorphic target model
+   * @param idKey The property on the target holding the host's key
+   * @private
+   */
   constructor(
     key: string,
     swarm: UnifiedEventBus,

@@ -35,6 +35,8 @@ const string = {
   isSingular,
   /**
    * Generates cryptographically safe, URL safe random string of a given size
+   * @param size The number of characters the generated string should have
+   * @returns A random, URL-safe string of the requested length
    */
   random(size: number): string {
     const cryptoObj =

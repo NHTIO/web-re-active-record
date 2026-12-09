@@ -86,14 +86,14 @@ export type ChainableRelationshipConfiguration =
 
 /**
  * The base class for all relationships
- * @typeParam R - type of value returned by the relationship
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the table of the foreign model
- * @typeParam PKF - the property used as the primary key in the foreign model
- * @typeParam T - the type of the originating model
- * @typeParam F - the type of the foreign model
+ * @template R - type of value returned by the relationship
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the table of the foreign model
+ * @template PKF - the property used as the primary key in the foreign model
+ * @template T - the type of the originating model
+ * @template F - the type of the foreign model
  *
  * @remarks Relationships are defined during runtime by adding them to the ReactiveDatabaseModelDefinition under the relationships property,
  * where the key is the name of the relationship, and the value is an instance of the relationship class which defines how the relationship works.
@@ -132,62 +132,110 @@ export abstract class RelationshipBase<
   #cached: boolean
   #value?: R | undefined
 
-  /** @private */
+  /**
+   * Internal accessor for the key of the relationship on the originating model.
+   * @returns The key of the relationship on the originating model
+   * @private
+   */
   public get $key() {
     return this.#key
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the table of the originating model.
+   * @returns The table of the originating model
+   * @private
+   */
   public get $originatingModelTable() {
     return this.#originatingModelTable
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the table of the foreign model.
+   * @returns The table of the foreign model
+   * @private
+   */
   public get $foreignModelTable() {
     return this.#foreignModelTable
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the primary key property of the originating model.
+   * @returns The primary key property of the originating model
+   * @private
+   */
   public get $originatingModelPrimaryKey() {
     return this.#originatingModelPrimaryKey
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the primary key property of the foreign model.
+   * @returns The primary key property of the foreign model
+   * @private
+   */
   public get $foreignModelPrimaryKey() {
     return this.#foreignModelPrimaryKey
   }
 
-  /** @private */
+  /**
+   * Internal accessor for `true` once the relationship has been booted.
+   * @returns `true` once the relationship has been booted
+   * @private
+   */
   public get $booted() {
     return this.#booted
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the database the relationship is bound to.
+   * @returns The database the relationship is bound to
+   * @private
+   */
   public get $database() {
     return this.#database
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the constructor of the originating model.
+   * @returns The constructor of the originating model
+   * @private
+   */
   public get $originatingModelCtor() {
     return this.#originatingModelCtor
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the constructor of the foreign model.
+   * @returns The constructor of the foreign model
+   * @private
+   */
   public get $foreignModelCtor() {
     return this.#foreignModelCtor
   }
 
-  /** @private */
+  /**
+   * Internal accessor for `true` if the related value has been cached.
+   * @returns `true` if the related value has been cached
+   * @private
+   */
   public get $cached() {
     return this.#cached
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the cached related value.
+   * @returns The cached related value
+   * @private
+   */
   public get $value() {
     return this.#value
   }
 
-  /** @private */
+  /**
+   * Internal accessor for the unified event bus the relationship listens on.
+   * @returns The unified event bus the relationship listens on
+   * @private
+   */
   public get $swarm() {
     return this.#swarm
   }
@@ -195,19 +243,11 @@ export abstract class RelationshipBase<
   /**
    * Creates a new relationship instance.
    * @param key The key of the relationship on the originating model
+   * @param swarm The unified event bus the relationship listens on for model changes
    * @param originatingModelTable The table of the originating model
    * @param originatingModelPrimaryKey The property used as the primary key in the originating model
    * @param foreignModelTable The table of the foreign model
    * @param foreignModelPrimaryKey The property used as the primary key in the foreign model
-   * @param callback A callback function that is called with the relationship accessors
-   * @param callback.originatingModelTable The accessor for the originating model table
-   * @param callback.originatingModelPrimaryKey The accessor for the originating model primary key
-   * @param callback.foreignModelTable The accessor for the foreign model table
-   * @param callback.foreignModelPrimaryKey The accessor for the foreign model primary key
-   * @param callback.originatingModelCtor The accessor for the originating model constructor
-   * @param callback.foreignModelCtor The accessor for the foreign model constructor
-   * @param callback.cached The accessor for the cached value
-   * @param callback.setCached The setter for the cached value
    * @private
    */
   constructor(
@@ -237,11 +277,9 @@ export abstract class RelationshipBase<
     if (this.#booted) return
     this.#database = database
     this.#originatingModelCtor = this.#database.model(this.#originatingModelTable) as unknown as
-      | ReactiveModelConstructor<OM, T, Extract<keyof T, string>, any, any>
-      | undefined
+      ReactiveModelConstructor<OM, T, Extract<keyof T, string>, any, any> | undefined
     this.#foreignModelCtor = this.#database.model(this.#foreignModelTable) as unknown as
-      | ReactiveModelConstructor<OM, F, Extract<keyof F, string>, any, any>
-      | undefined
+      ReactiveModelConstructor<OM, F, Extract<keyof F, string>, any, any> | undefined
     if (!this.#originatingModelCtor) {
       throw new MissingModelException(
         makeReactiveModelName(this.#originatingModelTable),
@@ -259,6 +297,7 @@ export abstract class RelationshipBase<
 
   /**
    * Indicates whether the relationship has been booted.
+   * @returns `true` once the relationship has been booted
    * @private
    */
   get booted() {
@@ -267,6 +306,7 @@ export abstract class RelationshipBase<
 
   /**
    * Indicates whether the relationship has been prepared.
+   * @returns `true` once the relationship has been prepared
    * @private
    */
   get prepared() {
@@ -275,6 +315,7 @@ export abstract class RelationshipBase<
 
   /**
    * Get the curent value of the relationship.
+   * @returns The current related value
    * @private
    */
   get value() {

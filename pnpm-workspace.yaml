@@ -1,0 +1,11 @@
+# pnpm 11 defaults minimumReleaseAge to 1 day. Our own @nhtio/* packages are published and
+# verified by us and move in lockstep, so exempt them (same as vite-plugins/validation).
+minimumReleaseAgeExclude:
+  - '@nhtio/*'
+overrides:
+  npm-run-path: 5.3.0
+# Build scripts, adjudicated: esbuild needs its postinstall (platform binary); es5-ext's only
+# prints a donation banner.
+allowBuilds:
+  es5-ext: false
+  esbuild: true

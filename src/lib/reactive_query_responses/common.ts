@@ -36,8 +36,9 @@ export interface ReactiveQueryResponseEvents<T = any> {
  */
 export type ReactiveQueryResponseEventMap<T = any> = EventMap<ReactiveQueryResponseEvents<T>>
 
-export interface ReactiveQueryResponseInterface<T = any>
-  extends TypedEventEmitter<ReactiveQueryResponseEventMap<T>> {}
+export interface ReactiveQueryResponseInterface<T = any> extends TypedEventEmitter<
+  ReactiveQueryResponseEventMap<T>
+> {}
 
 /**
  * Provides a reactive, observable response to a query, automatically re-fetching results
@@ -159,8 +160,8 @@ export abstract class ReactiveQueryResponse<T = any> extends TypedEventEmitter<
    * Triggers a re-fetch if the saved model matches the query's model and where conditions.
    *
    * @param modelName - The name of the model that was saved.
-   * @param _pk - The primary key of the saved model instance.
-   * @param values - The saved model values.
+   * @param _pk - The primary key of the saved model instance (unused).
+   * @param _values - The saved model values (unused: any save on the model triggers a re-fetch).
    * @private
    */
   #onSaved(modelName: string, _pk: string, _values: any) {
@@ -178,7 +179,7 @@ export abstract class ReactiveQueryResponse<T = any> extends TypedEventEmitter<
    * Triggers a re-fetch if the deleted model matches the query's model and is present in the current result set.
    *
    * @param modelName - The name of the model that was deleted.
-   * @param pk - The primary key of the deleted model instance.
+   * @param _pk - The primary key of the deleted model instance.
    * @private
    */
   #onDeleted(modelName: string, _pk: string) {
@@ -270,6 +271,7 @@ export abstract class ReactiveQueryResponse<T = any> extends TypedEventEmitter<
   }
 
   /**
+   * Emitting events from outside a ReactiveQueryResponse is not supported.
    * @hidden
    * @deprecated Do not use. Emitting events externally is not supported for ReactiveQueryResponse.
    * @throws {Error} Always throws if called.

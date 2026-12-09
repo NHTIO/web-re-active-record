@@ -7,14 +7,14 @@ import type { ChainableRelationshipConfiguration } from './abstract_class_relati
 
 /**
  * The configuration for a {@link ManyToMany} relationship.
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the table of the foreign model
- * @typeParam PKF - the property used as the primary key in the foreign model
- * @typeParam JM - the table of the join model
- * @typeParam JPKT - the property used as the foreign key in the join model that references the originating model
- * @typeParam JPKF - the property used as the foreign key in the join model that references the foreign model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the table of the foreign model
+ * @template PKF - the property used as the primary key in the foreign model
+ * @template JM - the table of the join model
+ * @template JPKT - the property used as the foreign key in the join model that references the originating model
+ * @template JPKF - the property used as the foreign key in the join model that references the foreign model
  *
  * @example
  * ```typescript
@@ -128,14 +128,14 @@ export type ManyToManyConfiguration<
  *
  * @remarks Configured using the {@link ManyToManyConfiguration} tuple.
  *
- * @typeParam OM - the map of all models in the database
- * @typeParam TM - the table of the originating model
- * @typeParam PKT - the property used as the primary key in the originating model
- * @typeParam FM - the table of the foreign model
- * @typeParam PKF - the property used as the primary key in the foreign model
- * @typeParam JM - the table of the join model
- * @typeParam JPKT - the property used as the foreign key in the join model that references the originating model
- * @typeParam JPKF - the property used as the foreign key in the join model that references the foreign model
+ * @template OM - the map of all models in the database
+ * @template TM - the table of the originating model
+ * @template PKT - the property used as the primary key in the originating model
+ * @template FM - the table of the foreign model
+ * @template PKF - the property used as the primary key in the foreign model
+ * @template JM - the table of the join model
+ * @template JPKT - the property used as the foreign key in the join model that references the originating model
+ * @template JPKF - the property used as the foreign key in the join model that references the foreign model
  */
 export class ManyToMany<
   OM extends Record<string, PlainObject>,

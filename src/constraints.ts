@@ -10,13 +10,13 @@ import type { Root as JoiConstraintValidator, Schema, ObjectSchema } from 'joi'
 
 /**
  * The `joi` library compatible with the NHTIO Web Re-Active Record library
- * @info This library is bundled together with `@nhtio/web-re-active-record` to prevent version discrepancies.
+ * @remarks This library is bundled together with `@nhtio/web-re-active-record` to prevent version discrepancies.
  */
 export const joi = Joi as JoiConstraintValidator
 
 /**
  * A list of top-level domains (TLDs) for email validation] imported from `@hapi/tlds`
- * @info This list is bundled together with `@nhtio/web-re-active-record` to prevent version discrepancies.
+ * @remarks This list is bundled together with `@nhtio/web-re-active-record` to prevent version discrepancies.
  */
 export const tlds = allTlds
 

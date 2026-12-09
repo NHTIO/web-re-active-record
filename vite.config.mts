@@ -84,10 +84,16 @@ export default defineConfig(async ({ mode }) => {
         '@nhtio/swarm',
         'dexie',
         '@poppinss/utils/string',
+        // Pre-declared so a cold cache (every CI run) doesn't discover them mid-run: Vite then
+        // re-optimizes and reloads the page, which closes the browser connection and fails the
+        // run now that CI no longer ignores unhandled errors.
+        'vite-plugin-node-polyfills/shims/buffer',
+        'vite-plugin-node-polyfills/shims/global',
+        'vite-plugin-node-polyfills/shims/process',
       ],
     },
     test: {
-      dangerouslyIgnoreUnhandledErrors: true,
+      dangerouslyIgnoreUnhandledErrors: !process.env.CI,
       reporters: process.env.CI ? ['default', 'junit'] : ['default'],
       outputFile: {
         junit: resolve(BASE_DIR, 'junit.xml'),

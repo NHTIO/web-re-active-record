@@ -22,7 +22,7 @@ export interface ReActiveRecordErrorOptions {
 
 /**
  * Base class for all ReActiveRecord errors.
- * @extends Error
+ * @augments Error
  */
 class ReActiveRecordError extends Error {
   /** @private */
@@ -32,6 +32,7 @@ class ReActiveRecordError extends Error {
 
   /**
    * Creates a new ReActiveRecordError instance.
+   * @param name The name of the error, exposed as its `name` property
    * @param message The error message.
    * @param options The error options.
    */
@@ -70,27 +71,48 @@ class ReActiveRecordError extends Error {
     })
   }
 
-  /** @private */
+  /**
+   * The name of the error.
+   * @returns The name of the error
+   * @private
+   */
   get name() {
     return this.$__name
   }
 
-  /** @private */
+  /**
+   * The message of the error.
+   * @returns The error message
+   * @private
+   */
   get message() {
     return this.$__message
   }
 
-  /** @private */
+  /**
+   * The tag used by `Object.prototype.toString` for this error.
+   * @returns The name of the error
+   * @private
+   */
   get [Symbol.toStringTag]() {
     return this.constructor.name
   }
 
-  /** @private */
+  /**
+   * Returns the error formatted as a string.
+   * @returns The error formatted as `name: message`
+   * @private
+   */
   toString() {
     return `${this.name}: ${this.message}`
   }
 
-  /** @private */
+  /**
+   * Converts the error to a primitive value.
+   * @param hint The type of primitive the runtime is asking for
+   * @returns The formatted error for a string or default hint, `NaN` for a number hint
+   * @private
+   */
   [Symbol.toPrimitive](hint: 'number' | 'string' | 'default') {
     switch (hint) {
       case 'string':
@@ -100,7 +122,12 @@ class ReActiveRecordError extends Error {
     }
   }
 
-  /** @private */
+  /**
+   * Determines whether a value is an instance of this error class, including instances created in another realm.
+   * @param instance The value being tested with `instanceof`
+   * @returns `true` if the value is an instance of this error class
+   * @private
+   */
   static [Symbol.hasInstance](instance: unknown) {
     if ((typeof instance === 'object' && instance !== null) || typeof instance === 'function') {
       const proto = Object.getPrototypeOf(instance)
@@ -120,7 +147,14 @@ const messageFromJoiValidationError = (reason: ValidationError | undefined, fall
  * Base class for all ReActiveRecord validation errors.
  */
 export class ReActiveRecordValidationError extends ReActiveRecordError {
-  /** @private  */
+  /**
+   * Creates a new validation error from a joi validation error.
+   * @param name The name of the error, exposed as its `name` property
+   * @param reason The joi validation error that caused this error
+   * @param fallback The message to use when the validation error carries no details
+   * @param options The error options (cause, stack trimming)
+   * @private
+   */
   constructor(
     name: string,
     reason: ValidationError,
@@ -523,6 +557,9 @@ export class ReactiveQueryBuilderNotBetweenableException extends ReActiveRecordE
   }
 }
 
+/**
+ *
+ */
 export class ReactiveQueryResponsePendingValueException extends ReActiveRecordError {
   constructor() {
     super(
@@ -535,6 +572,9 @@ export class ReactiveQueryResponsePendingValueException extends ReActiveRecordEr
   }
 }
 
+/**
+ *
+ */
 export class ReactiveQueryResponseOperationException extends ReActiveRecordError {
   constructor() {
     super(
