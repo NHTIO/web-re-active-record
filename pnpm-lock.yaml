@@ -150,8 +150,8 @@ importers:
         specifier: ^5.4.21
         version: 5.4.21(@types/node@22.20.7)
       vite-plugin-node-polyfills:
-        specifier: ^0.23.0
-        version: 0.23.0(rollup@4.70.0)(vite@5.4.21(@types/node@22.20.7))
+        specifier: ^0.28.0
+        version: 0.28.0(rollup@4.70.0)(vite@5.4.21(@types/node@22.20.7))
       vitepress:
         specifier: ^1.6.4
         version: 1.6.4(@algolia/client-search@5.65.1)(@types/node@22.20.7)(change-case@5.4.4)(postcss@8.5.34)(search-insights@2.17.3)(typescript@5.9.3)
@@ -3658,10 +3658,10 @@ packages:
     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
     hasBin: true
 
-  vite-plugin-node-polyfills@0.23.0:
-    resolution: {integrity: sha512-4n+Ys+2bKHQohPBKigFlndwWQ5fFKwaGY6muNDMTb0fSQLyBzS+jjUNRZG9sKF0S/Go4ApG6LFnUGopjkILg3w==}
+  vite-plugin-node-polyfills@0.28.0:
+    resolution: {integrity: sha512-NXct/ci2ef4fRyCfTb8fk2HmR80Rv7icLd+cRH41TnUugDzdKMFKqFPpZYCFUInZMMem9bkLv5pkq02+7Xu7+w==}
     peerDependencies:
-      vite: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0
+      vite: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
   vite@5.4.21:
     resolution: {integrity: sha512-o5a9xKjbtuhY6Bi5S3+HvbRERmouabWbyUcpXXUA1u+GNUKoROi9byOJ8M0nHbHYHkYICiMlqxkg1KkYmm25Sw==}
@@ -7869,7 +7869,7 @@ snapshots:
       - supports-color
       - terser
 
-  vite-plugin-node-polyfills@0.23.0(rollup@4.70.0)(vite@5.4.21(@types/node@22.20.7)):
+  vite-plugin-node-polyfills@0.28.0(rollup@4.70.0)(vite@5.4.21(@types/node@22.20.7)):
     dependencies:
       '@rollup/plugin-inject': 5.0.5(rollup@4.70.0)
       node-stdlib-browser: 1.3.1
