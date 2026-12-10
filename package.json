@@ -1,6 +1,6 @@
 {
   "name": "@nhtio/web-re-active-record",
-  "version": "1.20261209.1",
+  "version": "1.20261210.0",
   "description": "A Reactive Active Record ORM for Web Browsers and Web Workers",
   "scripts": {
     "customize": "npx jiti bin/customize.ts",
@@ -43,7 +43,7 @@
     "change-case": "^5.4.4",
     "cli-color": "^2.0.4",
     "cli-progress": "^3.12.0",
-    "cytoscape": "^3.35.0",
+    "cytoscape": "^3.35.1",
     "cytoscape-cose-bilkent": "^4.1.0",
     "dayjs": "^1.11.23",
     "debug": "^4.4.3",
