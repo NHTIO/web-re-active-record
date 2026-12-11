@@ -1,6 +1,6 @@
 {
   "name": "@nhtio/web-re-active-record",
-  "version": "1.20261211.0",
+  "version": "1.20261211.1",
   "description": "A Reactive Active Record ORM for Web Browsers and Web Workers",
   "scripts": {
     "customize": "npx jiti bin/customize.ts",
@@ -35,7 +35,7 @@
     "@types/cli-color": "^2.0.6",
     "@types/command-line-args": "^5.2.3",
     "@types/command-line-usage": "^5.0.4",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/pluralize": "^0.0.33",
     "@types/source-map-support": "^0.5.10",
     "@vitest/browser": "^3.2.7",
