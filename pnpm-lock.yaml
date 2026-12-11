@@ -21,20 +21,20 @@ importers:
         specifier: ^7.10.1
         version: 7.10.1(@types/node@22.20.8)
       '@nhtio/eslint-config':
-        specifier: ^1.20261210.0
-        version: 1.20261210.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.2)(supports-color@5.5.0)(typescript@5.9.3)
+        specifier: ^1.20261211.0
+        version: 1.20261211.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.2)(supports-color@5.5.0)(typescript@5.9.3)
       '@nhtio/swarm':
-        specifier: ^1.20261211.0
-        version: 1.20261211.0
+        specifier: ^1.20261211.2
+        version: 1.20261211.2
       '@nhtio/tiny-typed-emitter':
-        specifier: ^1.20261211.0
-        version: 1.20261211.0
+        specifier: ^1.20261211.2
+        version: 1.20261211.2
       '@nhtio/web-encryption':
-        specifier: ^1.20261210.1
-        version: 1.20261210.1
+        specifier: ^1.20261211.1
+        version: 1.20261211.1
       '@nhtio/web-serialization':
-        specifier: ^1.20261210.1
-        version: 1.20261210.1
+        specifier: ^1.20261211.1
+        version: 1.20261211.1
       '@poppinss/string':
         specifier: ^1.7.4
         version: 1.7.4
@@ -747,21 +747,21 @@ packages:
   '@mermaid-js/parser@1.2.1':
     resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
 
-  '@nhtio/eslint-config@1.20261210.0':
-    resolution: {integrity: sha512-mCVpFY4fKpjmto7pg0FOwxC2hdvdR2VgixqegAveXqrAhDao5Z91lfVz7yLK9iW2Z+URoy+dtzbdwzPRGSV8Xw==}
+  '@nhtio/eslint-config@1.20261211.0':
+    resolution: {integrity: sha512-z/bOVYZwbPxZ54EjFJBVJc3dGwHUH1I+PCTFZ1JZX7KsJk7VcvjWpDckPzvCrg9iDn8cCf//jrSW8XUg6tF+LA==}
     engines: {node: '>=24.24.0', pnpm: '>=11.29.0'}
 
-  '@nhtio/swarm@1.20261211.0':
-    resolution: {integrity: sha512-/ZSfvFhZcrHpvcf/oqM8xpunhevk34RIrWw6ucM8qCs85K/eGIfTdH64xj3U6p/cK7GWuk78MQTmaMwPMVwL7Q==}
+  '@nhtio/swarm@1.20261211.2':
+    resolution: {integrity: sha512-xxbRsZlyeW568ZzrIaqMXkSYfCGP+i5aXubwmPJ7eXgFui9cf9GHQnQW7caqDV5GQvigOfddEIHD/wZ29ajp/A==}
 
-  '@nhtio/tiny-typed-emitter@1.20261211.0':
-    resolution: {integrity: sha512-snDF+ZpxH7z77iX2z+z2+m+sJcsJAk60OR9OI65epweEFdc4scgyLM0+B+P0maENvT6KbdsaDKQHjBGpyMMCyQ==}
+  '@nhtio/tiny-typed-emitter@1.20261211.2':
+    resolution: {integrity: sha512-2yYzIutZbudP7j339Pn2xAdlsgYsqEiNEf4Sw1cUh7q1Og6+XM8JQKeOf3dLjy6IIeddBS7mQFLQBdDm5bynMQ==}
 
-  '@nhtio/web-encryption@1.20261210.1':
-    resolution: {integrity: sha512-PiwSRofrefQOxmdGwfUr0ihjx5os8k05PaWMlJEIErN0Cgi8GinkWg8Pa2FvS25lppWZUxWB1symkHt8ozTOTQ==}
+  '@nhtio/web-encryption@1.20261211.1':
+    resolution: {integrity: sha512-3eOzdMQfx4zlPM+56li4mDvx9VF4xnlMZTtbF56il+LGqVihagop5uYfS+JmRqZqkPhVXg4Li9qy/1F9VBRoXA==}
 
-  '@nhtio/web-serialization@1.20261210.1':
-    resolution: {integrity: sha512-/k6FRH36PcybuSE88ridYL4vIUuGU2jb+SnOG7V3qLvQMSt4xIcUfb3/dc/gFpjFC3FdtlX31kKr8HHD94Q2XA==}
+  '@nhtio/web-serialization@1.20261211.1':
+    resolution: {integrity: sha512-62Int1H73X/kEx/ik4MAMLQYiriZF/7H2CdrVG3I8GHq64ATcNsmOyhrA+y4MU0kXWyj/c0N0k6da8+qdZ9WTg==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -4426,7 +4426,7 @@ snapshots:
     dependencies:
       '@chevrotain/types': 11.1.2
 
-  '@nhtio/eslint-config@1.20261210.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.2)(supports-color@5.5.0)(typescript@5.9.3)':
+  '@nhtio/eslint-config@1.20261211.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.2)(supports-color@5.5.0)(typescript@5.9.3)':
     dependencies:
       '@adonisjs/eslint-config': 2.1.2(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(prettier@3.10.2)(supports-color@5.5.0)(typescript@5.9.3)
       '@adonisjs/prettier-config': 1.5.0(prettier@3.10.2)
@@ -4452,15 +4452,15 @@ snapshots:
       - supports-color
       - typescript
 
-  '@nhtio/swarm@1.20261211.0': {}
+  '@nhtio/swarm@1.20261211.2': {}
 
-  '@nhtio/tiny-typed-emitter@1.20261211.0': {}
+  '@nhtio/tiny-typed-emitter@1.20261211.2': {}
 
-  '@nhtio/web-encryption@1.20261210.1':
+  '@nhtio/web-encryption@1.20261211.1':
     dependencies:
-      '@nhtio/web-serialization': 1.20261210.1
+      '@nhtio/web-serialization': 1.20261211.1
 
-  '@nhtio/web-serialization@1.20261210.1':
+  '@nhtio/web-serialization@1.20261211.1':
     dependencies:
       luxon: 3.7.2
 
