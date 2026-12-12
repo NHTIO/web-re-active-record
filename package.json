@@ -1,6 +1,6 @@
 {
   "name": "@nhtio/web-re-active-record",
-  "version": "1.20261211.2",
+  "version": "1.20261212.0",
   "description": "A Reactive Active Record ORM for Web Browsers and Web Workers",
   "scripts": {
     "customize": "npx jiti bin/customize.ts",
@@ -57,7 +57,7 @@
     "joi": "^17.13.9",
     "mermaid": "^11.17.2",
     "nodemon": "^3.1.14",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "pluralize": "^8.0.0",
     "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
@@ -86,5 +86,5 @@
       "require": "./dist/index.cjs"
     }
   },
-  "packageManager": "pnpm@11.29.0"
+  "packageManager": "pnpm@11.29.1"
 }
