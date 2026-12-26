@@ -21,20 +21,20 @@ importers:
         specifier: ^7.10.1
         version: 7.10.1(@types/node@22.20.8)
       '@nhtio/eslint-config':
-        specifier: ^1.20261219.0
-        version: 1.20261219.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.3)(supports-color@5.5.0)(typescript@5.9.3)
+        specifier: ^1.20261226.0
+        version: 1.20261226.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.3)(supports-color@5.5.0)(typescript@5.9.3)
       '@nhtio/swarm':
-        specifier: ^1.20261219.1
-        version: 1.20261219.1
+        specifier: ^1.20261226.1
+        version: 1.20261226.1
       '@nhtio/tiny-typed-emitter':
-        specifier: ^1.20261219.1
-        version: 1.20261219.1
+        specifier: ^1.20261226.1
+        version: 1.20261226.1
       '@nhtio/web-encryption':
-        specifier: ^1.20261219.1
-        version: 1.20261219.1
+        specifier: ^1.20261226.1
+        version: 1.20261226.1
       '@nhtio/web-serialization':
-        specifier: ^1.20261219.1
-        version: 1.20261219.1
+        specifier: ^1.20261226.1
+        version: 1.20261226.1
       '@poppinss/string':
         specifier: ^1.7.4
         version: 1.7.4
@@ -517,8 +517,8 @@ packages:
     resolution: {integrity: sha512-PwlV4KEEAD+Yni9wBIFb7/Pv/Hl0QoncfgkrDV5QixenlOFSzuNA9OCq4TXwbQxaII6ouMWSdAxvpvA/frW7OA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/markdown@9.0.0':
-    resolution: {integrity: sha512-287jt3NwhChN7TLsWq44IB5vUAKwwNXafzLlR1CMcQK5/4mAwbwwAzqr/S7gCYRRJOSHCgGXzIV9uPCh1P810A==}
+  '@eslint/markdown@9.1.0':
+    resolution: {integrity: sha512-LTAw8cb6GD1xDL5ivJQB8hnm4XKzNayGFP7mFsGfiPP4aUc9OGtrfFiDOPyqVqpqGJQ8dPT5eOmXDN4ATMQP9Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/object-schema@2.1.7':
@@ -753,21 +753,21 @@ packages:
   '@mermaid-js/parser@1.2.1':
     resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
 
-  '@nhtio/eslint-config@1.20261219.0':
-    resolution: {integrity: sha512-svbRhfYLWziySzzz3q/pcSK7oLhBnYfBvbDR7h6xfbk2MyzmUyPuNk6Ljh1YKenoD6H9GZfb90flmMZocysAdw==}
+  '@nhtio/eslint-config@1.20261226.0':
+    resolution: {integrity: sha512-Ph48ko4ragIgr9qvCyUHPFhVYe7WRNWG+jSaJc2NV40v5nD/f9qb0c+PZRJGwakUNicMNtP8LuHN7DKc4UkfLQ==}
     engines: {node: '>=24.24.0', pnpm: '>=11.29.1'}
 
-  '@nhtio/swarm@1.20261219.1':
-    resolution: {integrity: sha512-YoPUDH+ilOcDtIZLNZU6m8IYB2DM59We96EYgQW3K/6rFsXlGHxC3n8C2ooC1yIf4MhIiinuA7ba4UK2vcMSBg==}
+  '@nhtio/swarm@1.20261226.1':
+    resolution: {integrity: sha512-sqmutmB8ZY7qQDiU4bXfmm7iDL3biCEV+Mwn2uomAXD+DkScZHz/nu4B4nS4D0VmJCB+5a9oWZRH/99N+D5Nlg==}
 
-  '@nhtio/tiny-typed-emitter@1.20261219.1':
-    resolution: {integrity: sha512-3wNKqBr1QcYiXysYas/IR6BkBnk+Wt6eAFKP3CqJlK23fh1NW32ie9TgpqlifdQUOJEYYMIbnhuc3rGIczMd6Q==}
+  '@nhtio/tiny-typed-emitter@1.20261226.1':
+    resolution: {integrity: sha512-IPQcwXAOlcWq6dW2HgaCErVHI9ILpV/tQsISZPK1FIp6rSVEEwWWXVyqXr8GG0+5KwwDv1pUigYeGA+v7xxAGQ==}
 
-  '@nhtio/web-encryption@1.20261219.1':
-    resolution: {integrity: sha512-a40K1PGb+sltBiYVMmuAyKYH29NSkyRSyqr/6ZYfP5JU8nhFyNEYDQ7zB2XQN8BS6mnUQCyZPFAHt1TOF+3/UA==}
+  '@nhtio/web-encryption@1.20261226.1':
+    resolution: {integrity: sha512-Yr3Bj6O7uu/SsTcGa4sf3jnCJ0kRdr3jJ+t6Aif/3QuHbkSaCJFrh2i//gxJR2Q/2ytxpc7XEzGjbAtfirGRXg==}
 
-  '@nhtio/web-serialization@1.20261219.1':
-    resolution: {integrity: sha512-k3KEF/9NYOlyZQlrJIKa4NwTyVjBxvSIVGtS/0gtuiXvZKbthahd29hp3kwxxifq2lV/G4/Hs8ywHK50iU3QyQ==}
+  '@nhtio/web-serialization@1.20261226.1':
+    resolution: {integrity: sha512-Nt8sDaHLdCdsfDI+ZgncKb1fjdsoQ0Q2OrIqiMIlqkGfKKNOE9oQQNt0KY19seIGZTr1/orWzoYZHM5ni8CFWA==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -1216,12 +1216,6 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/project-service@8.76.0':
-    resolution: {integrity: sha512-2gboj5OdZnSy8fa18oda9Tq1Ci12bkES1zKI1CGS3a2jHWaFQblglQdH6jbupOp7edEcEhrEG4Z03NaX4zEVpg==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      typescript: '>=4.8.4 <6.1.0'
-
   '@typescript-eslint/project-service@8.77.0':
     resolution: {integrity: sha512-l12aAWXIt75NneURk/9B/QhN95eV+5Vq8uRxFIAZeaJwMZEDyMrdZCWb5ahXLigU5h4LBX6r9F2mcee45rXKnQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -1232,22 +1226,12 @@ packages:
     resolution: {integrity: sha512-c3F79eSLeoPUA1fHaazW9yaGGWms685tI776J97YYaQhcf+k5FggeOeQdc8TAkXixsSOMSbwFkCzCG21Dc/xeg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/scope-manager@8.76.0':
-    resolution: {integrity: sha512-KVbsme1Zf4klZYq/1gzE3J2jtE/k34FrFv/Fx7il62SkIaL+d+nMOKDK8fe4wuaDpcAFMWsV5lZQeCdpV6AKfA==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
   '@typescript-eslint/scope-manager@8.77.0':
     resolution: {integrity: sha512-XwAZH/uDu+mmfxj+8RQQPVJhAKi+sXVMB2Q2GmfhlpdBgi1EgyZikbT2UpqhUBsWryOxY36euvrTygKb/hiPpg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/tsconfig-utils@8.75.0':
     resolution: {integrity: sha512-e5qNxB9FM2WS11K68FG6wG8IOqu7chP+UF8a9iRE3qqUCn3xyJfTYtwV9UGkkjeYnIfRRhEKgAKLUuEJw/Wb5A==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      typescript: '>=4.8.4 <6.1.0'
-
-  '@typescript-eslint/tsconfig-utils@8.76.0':
-    resolution: {integrity: sha512-YMfqFYyL+K7X+yE2n+NTgDbctdSfZUF4WkAb0KUFskdY59JSxLWfes7H891oRsDnUbG2RJR3IOy/krOlUsvr4A==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
@@ -1269,10 +1253,6 @@ packages:
     resolution: {integrity: sha512-bDZr54iF5Mv8+sgb4bMmR/mnEDW2MC8Ge0ZtCTWyHNOtNgYWrV4QzJsw6/pTXmpduX6TSKKExuX/ylh4rFIePg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/types@8.76.0':
-    resolution: {integrity: sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
   '@typescript-eslint/types@8.77.0':
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -1285,19 +1265,6 @@ packages:
       typescript: '>=4.8.4 <6.1.0'
     peerDependenciesMeta:
       '@typescript/native':
-        optional: true
-
-  '@typescript-eslint/typescript-estree@8.76.0':
-    resolution: {integrity: sha512-EMNEt7arO9LBf2STCerEOuEmw8MPdIt3LDBAbvPM3w4vSrJomCto6p2kZ4QGUvPH8dEV86FyHLeZ5hEJ3Yoj7g==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      '@typescript/native': npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
-      tsrs: '>=7.1.0-beta.tsrs2'
-      typescript: '>=4.8.4 <6.1.0'
-    peerDependenciesMeta:
-      '@typescript/native':
-        optional: true
-      tsrs:
         optional: true
 
   '@typescript-eslint/typescript-estree@8.77.0':
@@ -1320,13 +1287,6 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/utils@8.76.0':
-    resolution: {integrity: sha512-jFiCteg98LbMXBmGG9/5LKd2o9YrM030MzvxST6mWAIZcVCAIqIqWq9R3OhUiglBWujn4DVwJid5dG3Afckq6g==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-      typescript: '>=4.8.4 <6.1.0'
-
   '@typescript-eslint/utils@8.77.0':
     resolution: {integrity: sha512-KYzsvQe0SpAbLwxQr4QgCNhOl6Vq3HvcqS73GUsZbSWS2Q+XnyQkKB3PffGvMmwZabUfGBp7BVz7xSad077IOA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -1336,10 +1296,6 @@ packages:
 
   '@typescript-eslint/visitor-keys@8.75.0':
     resolution: {integrity: sha512-uuz/zMKujKQzgU4k5ehS/H85l1tWgRq6W4Lk2YsQqPeNwM4YuiP1ri/jlhow3UZvGOdbVuphzKLojMml5YTEJQ==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@typescript-eslint/visitor-keys@8.76.0':
-    resolution: {integrity: sha512-6UpwGN+GRJHab+ultfBzfKzUMZL4yaRAWvcpZt/l8ZavFItPL25s+c+NmhkodlvngWmvVcrWMG6/g+aRClQmjg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/visitor-keys@8.77.0':
@@ -2210,14 +2166,14 @@ packages:
     peerDependencies:
       eslint: '>=9.38.0'
 
-  eslint-plugin-vue@10.13.0:
-    resolution: {integrity: sha512-6WJaRHDEhGw+aklA2byYXtlA4Nq6JpZXRfw9OZp8lSGDcNtWcQztNSmJk11/4WyoTj9qL2/gqNZMQPL9t1lbsA==}
+  eslint-plugin-vue@10.14.0:
+    resolution: {integrity: sha512-TrP66gJuQh9IBL0QN0xV7uL/joJJosPgwo4NV5unyL9cjIJObis65NB3uDy14R+jSdh+Eyz+BsConeJCyE3zjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@stylistic/eslint-plugin': ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0
       '@typescript-eslint/parser': ^7.0.0 || ^8.0.0
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-      vue-eslint-parser: ^10.4.2
+      vue-eslint-parser: ^10.5.1
     peerDependenciesMeta:
       '@stylistic/eslint-plugin':
         optional: true
@@ -4290,7 +4246,7 @@ snapshots:
       '@humanwhocodes/momoa': 3.3.14
       natural-compare: 1.4.0
 
-  '@eslint/markdown@9.0.0(supports-color@5.5.0)':
+  '@eslint/markdown@9.1.0(supports-color@5.5.0)':
     dependencies:
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
@@ -4540,20 +4496,20 @@ snapshots:
     dependencies:
       '@chevrotain/types': 11.1.2
 
-  '@nhtio/eslint-config@1.20261219.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.3)(supports-color@5.5.0)(typescript@5.9.3)':
+  '@nhtio/eslint-config@1.20261226.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(jiti@1.21.7)(prettier@3.10.3)(supports-color@5.5.0)(typescript@5.9.3)':
     dependencies:
       '@adonisjs/eslint-config': 2.1.2(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(prettier@3.10.3)(supports-color@5.5.0)(typescript@5.9.3)
       '@adonisjs/prettier-config': 1.5.0(prettier@3.10.3)
       '@eslint/json': 2.1.2
-      '@eslint/markdown': 9.0.0(supports-color@5.5.0)
-      '@typescript-eslint/utils': 8.76.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3)
+      '@eslint/markdown': 9.1.0(supports-color@5.5.0)
+      '@typescript-eslint/utils': 8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3)
       eslint: 9.39.5(jiti@1.21.7)(supports-color@5.5.0)
       eslint-config-prettier: 10.2.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))
       eslint-plugin-jsdoc: 63.3.3(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)
       eslint-plugin-n: 17.24.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(typescript@5.9.3)
       eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(prettier@3.10.3)
       eslint-plugin-unicorn: 62.0.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))
-      eslint-plugin-vue: 10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(vue-eslint-parser@10.5.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0))
+      eslint-plugin-vue: 10.14.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(vue-eslint-parser@10.5.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0))
       espree: 10.4.0
       vue-eslint-parser: 10.5.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)
     transitivePeerDependencies:
@@ -4567,15 +4523,15 @@ snapshots:
       - tsrs
       - typescript
 
-  '@nhtio/swarm@1.20261219.1': {}
+  '@nhtio/swarm@1.20261226.1': {}
 
-  '@nhtio/tiny-typed-emitter@1.20261219.1': {}
+  '@nhtio/tiny-typed-emitter@1.20261226.1': {}
 
-  '@nhtio/web-encryption@1.20261219.1':
+  '@nhtio/web-encryption@1.20261226.1':
     dependencies:
-      '@nhtio/web-serialization': 1.20261219.1
+      '@nhtio/web-serialization': 1.20261226.1
 
-  '@nhtio/web-serialization@1.20261219.1':
+  '@nhtio/web-serialization@1.20261226.1':
     dependencies:
       luxon: 3.7.2
 
@@ -5022,15 +4978,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/project-service@8.76.0(supports-color@5.5.0)(typescript@5.9.3)':
-    dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
-      '@typescript-eslint/types': 8.76.0
-      debug: 4.4.3(supports-color@5.5.0)
-      typescript: 5.9.3
-    transitivePeerDependencies:
-      - supports-color
-
   '@typescript-eslint/project-service@8.77.0(supports-color@5.5.0)(typescript@5.9.3)':
     dependencies:
       '@typescript-eslint/tsconfig-utils': 8.77.0(typescript@5.9.3)
@@ -5045,21 +4992,12 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/visitor-keys': 8.75.0
 
-  '@typescript-eslint/scope-manager@8.76.0':
-    dependencies:
-      '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/visitor-keys': 8.76.0
-
   '@typescript-eslint/scope-manager@8.77.0':
     dependencies:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
 
   '@typescript-eslint/tsconfig-utils@8.75.0(typescript@5.9.3)':
-    dependencies:
-      typescript: 5.9.3
-
-  '@typescript-eslint/tsconfig-utils@8.76.0(typescript@5.9.3)':
     dependencies:
       typescript: 5.9.3
 
@@ -5083,8 +5021,6 @@ snapshots:
 
   '@typescript-eslint/types@8.75.0': {}
 
-  '@typescript-eslint/types@8.76.0': {}
-
   '@typescript-eslint/types@8.77.0': {}
 
   '@typescript-eslint/typescript-estree@8.75.0(supports-color@5.5.0)(typescript@5.9.3)':
@@ -5093,21 +5029,6 @@ snapshots:
       '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@5.9.3)
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/visitor-keys': 8.75.0
-      debug: 4.4.3(supports-color@5.5.0)
-      minimatch: 11.0.11
-      semver: 7.8.6
-      tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@typescript-eslint/typescript-estree@8.76.0(supports-color@5.5.0)(typescript@5.9.3)':
-    dependencies:
-      '@typescript-eslint/project-service': 8.76.0(supports-color@5.5.0)(typescript@5.9.3)
-      '@typescript-eslint/tsconfig-utils': 8.76.0(typescript@5.9.3)
-      '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@5.5.0)
       minimatch: 11.0.11
       semver: 7.8.6
@@ -5144,19 +5065,6 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/utils@8.76.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3)':
-    dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))
-      '@typescript-eslint/scope-manager': 8.76.0
-      '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/typescript-estree': 8.76.0(supports-color@5.5.0)(typescript@5.9.3)
-      eslint: 9.39.5(jiti@1.21.7)(supports-color@5.5.0)
-      typescript: 5.9.3
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
-
   '@typescript-eslint/utils@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))
@@ -5173,11 +5081,6 @@ snapshots:
   '@typescript-eslint/visitor-keys@8.75.0':
     dependencies:
       '@typescript-eslint/types': 8.75.0
-      eslint-visitor-keys: 5.0.1
-
-  '@typescript-eslint/visitor-keys@8.76.0':
-    dependencies:
-      '@typescript-eslint/types': 8.76.0
       eslint-visitor-keys: 5.0.1
 
   '@typescript-eslint/visitor-keys@8.77.0':
@@ -6242,7 +6145,7 @@ snapshots:
       semver: 7.8.6
       strip-indent: 4.1.1
 
-  eslint-plugin-vue@10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(vue-eslint-parser@10.5.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)):
+  eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(vue-eslint-parser@10.5.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))(supports-color@5.5.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(jiti@1.21.7)(supports-color@5.5.0))
       eslint: 9.39.5(jiti@1.21.7)(supports-color@5.5.0)
